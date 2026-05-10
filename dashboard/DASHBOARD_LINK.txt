@@ -1,0 +1,8 @@
+Recommended standalone file:
+C:\Users\khush\Desktop\Codex\Assignment 1\Question 1\dashboard\EV_Dashboard.html
+
+File URL version:
+file:///C:/Users/khush/Desktop/Codex/Assignment%201/Question%201/dashboard/EV_Dashboard.html
+
+If your PDF viewer blocks file links, submit the dashboard folder with the PDF and paste:
+dashboard/EV_Dashboard.html

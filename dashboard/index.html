@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Ahmedabad EV Charging Opportunity Dashboard</title>
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <div class="shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">PDS Hackathon 2026</p>
+          <h1>Ahmedabad EV Charging Opportunity Dashboard</h1>
+        </div>
+        <div class="status-pill">
+          <span></span>
+          Live data snapshot
+        </div>
+      </header>
+
+      <main>
+        <section class="hero-grid">
+          <div class="summary-panel">
+            <p class="eyebrow">Investment signal</p>
+            <h2>Real station scarcity meets dense urban demand.</h2>
+            <p>
+              OpenChargeMap returned 12 public EV charging stations within the study radius,
+              while OpenStreetMap returned 792 Ahmedabad POIs. The dashboard converts those
+              signals into zone opportunity, profit, and coverage-gap views.
+            </p>
+            <div class="hero-actions">
+              <a href="#rankings">View ranking</a>
+              <a href="#evidence">Evidence charts</a>
+            </div>
+          </div>
+          <div class="metric-grid" id="metric-grid"></div>
+        </section>
+
+        <section class="workbench">
+          <div class="map-panel">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">Spatial evidence</p>
+                <h2>Coverage Gap Map</h2>
+              </div>
+              <div class="legend">
+                <span class="legend-station"></span> Station
+                <span class="legend-poi"></span> POI
+                <span class="legend-zone"></span> Priority zone
+              </div>
+            </div>
+            <div class="map-wrap">
+              <svg id="map" viewBox="0 0 900 560" role="img" aria-label="Ahmedabad EV station and POI opportunity map"></svg>
+              <div id="map-tooltip" class="map-tooltip" hidden></div>
+            </div>
+          </div>
+
+          <aside class="insight-panel">
+            <p class="eyebrow">Decision lens</p>
+            <h2>What the model is saying</h2>
+            <div class="insight-list" id="insights"></div>
+          </aside>
+        </section>
+
+        <section id="rankings" class="rank-section">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Recommended rollout</p>
+              <h2>Top Site Rankings</h2>
+            </div>
+            <div class="segmented">
+              <button class="active" data-sort="rank">Rank</button>
+              <button data-sort="profit">Profit</button>
+              <button data-sort="poi">POIs</button>
+              <button data-sort="roi">ROI</button>
+            </div>
+          </div>
+          <div class="ranking-grid" id="ranking-grid"></div>
+        </section>
+
+        <section id="evidence" class="evidence-grid">
+          <div class="chart-panel">
+            <div class="section-heading compact">
+              <div>
+                <p class="eyebrow">Market growth</p>
+                <h2>Public Station Capacity</h2>
+              </div>
+            </div>
+            <img src="./assets/station-growth.jpeg" alt="Growth of public EV charging stations in Ahmedabad in 2025">
+          </div>
+          <div class="chart-panel">
+            <div class="section-heading compact">
+              <div>
+                <p class="eyebrow">Demand growth</p>
+                <h2>Monthly EV Sales</h2>
+              </div>
+            </div>
+            <img src="./assets/ev-sales.jpeg" alt="Monthly EV sales trend in Ahmedabad in 2025">
+          </div>
+        </section>
+
+        <section class="analytics-grid">
+          <div class="analysis-panel">
+            <div class="section-heading compact">
+              <div>
+                <p class="eyebrow">POI mix</p>
+                <h2>Ground Activity From OSM</h2>
+              </div>
+            </div>
+            <div id="poi-bars" class="bars"></div>
+          </div>
+          <div class="analysis-panel">
+            <div class="section-heading compact">
+              <div>
+                <p class="eyebrow">Pressure index</p>
+                <h2>EVs Per Station, 2025</h2>
+              </div>
+            </div>
+            <svg id="ratio-chart" viewBox="0 0 620 280" role="img" aria-label="EV per station ratio by month"></svg>
+          </div>
+        </section>
+
+        <section class="table-panel">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Source rows</p>
+              <h2>Real OpenChargeMap Stations</h2>
+            </div>
+            <input id="station-search" type="search" placeholder="Search station, zone, operator">
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Station</th>
+                  <th>Zone</th>
+                  <th>Town</th>
+                  <th>Operator</th>
+                  <th>Status</th>
+                  <th>Connectors</th>
+                </tr>
+              </thead>
+              <tbody id="station-table"></tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="./data.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>
